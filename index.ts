@@ -3,20 +3,49 @@ const rl = readline.createInterface({
   input: process.stdin,
   output: process.stdout
 });
-
-// Здесь будут функции (пока пустые)
-function add(a: number, b: number) { return a + b; }
-function sub(a: number, b: number) { return a - b; }
-function div(a: number, b: number) { return a / b; }
-function pow(a: number, b: number) { return Math.pow(a, b); }
-
-function showMenu() {
-  console.log("\nМеню");
-  console.log("1. Ввести два числа");
-  console.log("2. Выполнить сложение");
-  console.log("3. Выполнить вычитание");
-  console.log("4. Выполнить деление");
-  console.log("5. Возвести число в степень");
-  console.log("0. Выход");
-  // ... логика выбора
+let num1: number = 0;
+let num2: number = 0;
+function ask(query: string): Promise<string> {
+  return new Promise((resolve) => rl.question(query, resolve));
 }
+async function inputNumbers(): Promise<void> {
+  console.log("заглушечка");
+}
+async function addition(): Promise<void> {
+  console.log("заглушечка");
+}
+async function subtraction(): Promise<void> {
+  console.log("заглушечка");
+}
+async function division(): Promise<void> {
+  console.log("заглушечка");
+}
+async function power(): Promise<void> {
+  console.log("заглушечка");
+}
+async function main(): Promise<void> {
+  while (true) {
+    console.log("\nМеню");
+    console.log("1. Ввести два числа");
+    console.log("2. Выполнить сложение");
+    console.log("3. Выполнить вычитание");
+    console.log("4. Выполнить деление");
+    console.log("5. Возвести число в степень");
+    console.log("0. Выход");
+    const choice = await ask("Выберите пункт: ");
+    switch (choice.trim()) {
+      case "1": await inputNumbers(); break;
+      case "2": await addition(); break;
+      case "3": await subtraction(); break;
+      case "4": await division(); break;
+      case "5": await power(); break;
+      case "0":
+        console.log("Выход...");
+        rl.close();
+        return;
+      default:
+        console.log("Неверный ввод, попробуйте снова");
+    }
+  }
+}
+main();
