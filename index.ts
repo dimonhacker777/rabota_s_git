@@ -50,6 +50,3 @@ async function main(): Promise<void> {
   }
 }
 main();
-git add index.ts
-git commit -m "Реализован ввод двух чисел"
-git push origin feature/input
