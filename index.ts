@@ -21,7 +21,8 @@ async function division(): Promise<void> {
   console.log("заглушечка");
 }
 async function power(): Promise<void> {
-  console.log("заглушечка");
+  const result = Math.pow(num1, num2);
+  console.log(`Результат: ${num1} ^ ${num2} = ${result}`);
 }
 async function main(): Promise<void> {
   while (true) {
