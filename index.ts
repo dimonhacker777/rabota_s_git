@@ -18,8 +18,10 @@ async function subtraction(): Promise<void> {
   console.log("заглушечка");
 }
 async function division(): Promise<void> {
-  console.log("заглушечка");
-}
+  if (num2 === 0) {
+    console.log("Ошибка: деление на ноль невозможно!");
+    return;
+  }
 async function power(): Promise<void> {
   console.log("заглушечка");
 }
